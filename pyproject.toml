@@ -7,40 +7,48 @@ name = "papilio-celery"
 version = "0.1.0.dev0"
 description = "Broker configuration, task composition and schedules for Celery"
 readme = "README.md"
-requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = []
+requires-python = ">=3.11"
+dependencies = ["celery>=5.7,<5.8", "celery-types>=0.26,<0.27", "typing-extensions>=4.13,<5"]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-celery"
+Documentation = "https://github.com/PapilioAPI/papilio-celery/tree/main/docs"
 Issues = "https://github.com/PapilioAPI/papilio-celery/issues"
+
+[project.scripts]
+papilio-celery = "papilio_celery.cli._main:main"
+
+[project.optional-dependencies]
+rabbit = []
+memory = []
+redis-list = ["celery[redis]>=5.7,<5.8"]
+sqs = ["celery[sqs]>=5.7,<5.8"]
+pgmq = ["kombu[pgmq]>=5.7,<5.8"]
+confluent = ["kombu[confluentkafka]>=5.7,<5.8"]
+gcpubsub = ["celery[gcpubsub]>=5.7,<5.8"]
+zookeeper = ["kombu[zookeeper]>=5.7,<5.8"]
+azure-storage-queues = ["kombu[azurestoragequeues]>=5.7,<5.8"]
+cli = ["papilio-cli==0.1.0.dev0"]
+gevent = ["celery[gevent]>=5.7,<5.8"]
+redbeat = ["celery-redbeat>=2.4.2,<2.5"]
+solar = ["celery[solar]>=5.7,<5.8"]
+results-sqlalchemy = ["celery[sqlalchemy]>=5.7,<5.8"]
+results-s3 = ["celery[s3]>=5.7,<5.8"]
+pydantic = ["celery[pydantic]>=5.7,<5.8"]
 
 [dependency-groups]
 test = ["pytest>=9,<10"]
-dev = [
-    { include-group = "test" },
-    "pyright>=1.1.390,<2",
-    "ruff>=0.15,<1",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/papilio_celery"]
-
-[tool.hatch.build.targets.sdist]
-only-include = ["src", "tests", "assets", "LICENSE", "README.md", "README.fa.md", "pyproject.toml"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--import-mode=importlib --strict-markers"
-
-[tool.ruff]
-target-version = "py311"
-
-[tool.ruff.lint]
-select = ["E", "F", "I"]
+dev = ["ruff>=0.15,<1", "pyright>=1.1.390,<2"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["papilio_celery", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
+
+[tool.hatch.build.targets.wheel]
+packages = ["papilio_celery"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["papilio_celery", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
