@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-celery"
-version = "0.1.0"
+version = "0.0.1"
 description = "Broker configuration, task composition and schedules for Celery"
 readme = "README.md"
 license = "MIT"
@@ -30,7 +30,7 @@ confluent = ["kombu[confluentkafka]>=5.7,<5.8"]
 gcpubsub = ["celery[gcpubsub]>=5.7,<5.8"]
 zookeeper = ["kombu[zookeeper]>=5.7,<5.8"]
 azure-storage-queues = ["kombu[azurestoragequeues]>=5.7,<5.8"]
-cli = ["papilio-cli==0.1.0"]
+cli = ["papilio-cli==0.0.1"]
 gevent = ["celery[gevent]>=5.7,<5.8"]
 redbeat = ["celery-redbeat>=2.4.2,<2.5"]
 solar = ["celery[solar]>=5.7,<5.8"]
