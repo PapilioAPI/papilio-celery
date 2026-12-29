@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Celery">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Celery">
   </picture>
   <h1>Papilio Celery</h1>
 </div>
@@ -12,9 +12,9 @@
 
 در شروع برنامه، روترها را ثبت کنید. برای پردازشگرهای جدا به‌جای حافظهٔ یک فرایند از یک صف مشترک استفاده کنید.
 
-## نصب از سورس
+## نصب از کد محلی
 
-نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
 
 ```sh
 python -m pip install .
@@ -38,5 +38,9 @@ with InMemoryApp() as app:
 ```sh
 python -m pip install ".[rabbit]"
 ```
+
+## بسته‌های مرتبط
+
+[`papilio-taskiq`](https://github.com/PapilioAPI/papilio-taskiq) · [`papilio-faststream`](https://github.com/PapilioAPI/papilio-faststream) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
 [راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-celery/issues)

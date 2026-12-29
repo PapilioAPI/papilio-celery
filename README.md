@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Celery">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Celery">
   </picture>
   <h1>Papilio Celery</h1>
 </div>
@@ -12,9 +12,9 @@ Run Celery tasks, compose workflows with Canvas and configure schedules, brokers
 
 Register task routers on the app at startup. The memory transport works in one process. Choose a shared broker for separate workers.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install .
@@ -38,5 +38,9 @@ Example installation
 ```sh
 python -m pip install ".[rabbit]"
 ```
+
+## Related packages
+
+[`papilio-taskiq`](https://github.com/PapilioAPI/papilio-taskiq) · [`papilio-faststream`](https://github.com/PapilioAPI/papilio-faststream) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-celery/issues)
