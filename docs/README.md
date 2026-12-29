@@ -29,7 +29,7 @@ with InMemoryApp() as app:
 - `gcpubsub` — `celery[gcpubsub]>=5.7,<5.8`
 - `zookeeper` — `kombu[zookeeper]>=5.7,<5.8`
 - `azure-storage-queues` — `kombu[azurestoragequeues]>=5.7,<5.8`
-- `cli` — `papilio-cli==0.1.0.dev0`
+- `cli` — `papilio-cli==0.1.0`
 - `gevent` — `celery[gevent]>=5.7,<5.8`
 - `redbeat` — `celery-redbeat>=2.4.2,<2.5`
 - `solar` — `celery[solar]>=5.7,<5.8`
